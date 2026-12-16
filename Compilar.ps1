@@ -1,1 +1,1 @@
-﻿& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /optimize+ /nologo /codepage:65001 /target:winexe /r:System.Management.dll /r:System.ServiceProcess.dll /out:Pulso.exe Pulso.cs Battery.cs Memory.cs Fans.cs
+﻿& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /optimize+ /nologo /codepage:65001 /target:winexe /r:System.Management.dll /r:System.ServiceProcess.dll /out:Pulso.exe Pulso.cs Battery.cs Memory.cs Fans.cs Optimize.cs

@@ -130,17 +130,20 @@ partial class Pulso : Form {
  [STAThread] static void Main(string[] args){
  Application.EnableVisualStyles();
  if(args.Length==1&&args[0].StartsWith("--fan=")){Environment.ExitCode=Helper(args[0]);return;}
+ if(args.Length==1&&(args[0].StartsWith("--restrict=")||args[0].StartsWith("--restore-policy="))){Environment.ExitCode=PolicyHelper(args[0]);return;}
  if(args.Contains("--test")){
+ TestPolicies();
  using(var f=new Pulso()){
  var c=Read(Active());if(c.Count<2)throw new Exception();
  for(int i=0;i<3;i++){f.SelectMode(i,true);if(!f.Values().Take(10).SequenceEqual(defaults[i]))throw new Exception();}
  f.TestFan();f.SelectMode(f.actual<0?1:f.actual);
- f.ShowInTaskbar=false;f.Opacity=0;f.Show();using(var shot=new Bitmap(f.Width,f.Height)){f.DrawToBitmap(shot,new Rectangle(0,0,f.Width,f.Height));shot.Save("preview.png");}f.TestTabs();f.TestBattery();Application.DoEvents();using(var bmp=new Bitmap(f.Width,f.Height)){f.DrawToBitmap(bmp,new Rectangle(0,0,f.Width,f.Height));bmp.Save("battery-preview.png");}
+ f.ShowInTaskbar=false;f.Opacity=0;f.Show();using(var shot=new Bitmap(f.Width,f.Height)){f.DrawToBitmap(shot,new Rectangle(0,0,f.Width,f.Height));shot.Save("preview.png");}f.TestTabs();f.Page(2);f.OpenOptimizer();while(f.fetching){Application.DoEvents();System.Threading.Thread.Sleep(30);}using(var shot=new Bitmap(f.Width,f.Height)){f.DrawToBitmap(shot,new Rectangle(0,0,f.Width,f.Height));shot.Save("optimizar.png");}f.TestBattery();Application.DoEvents();using(var bmp=new Bitmap(f.Width,f.Height)){f.DrawToBitmap(bmp,new Rectangle(0,0,f.Width,f.Height));bmp.Save("battery-preview.png");}
  File.WriteAllText("test.txt",model+" "+f.status.Text+" "+f.info.Text);
  }return;}
  try{Application.Run(new Pulso());}catch(Exception e){MessageBox.Show(e.Message,"Pulso");}
  }
 }
+
 
 
 

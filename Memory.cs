@@ -32,7 +32,7 @@ partial class Pulso {
         UpdateCharge(false);
         if(!refresh)return;
         if(index==1 && !cached)RefreshReport();
-        if(index==2)ReadMemory();
+        if(index==2){ShowOptimization(false);ReadMemory();}
         if(index==3)ReadService();
     }
 
@@ -43,7 +43,7 @@ partial class Pulso {
         public bool window;
     }
     static readonly Dictionary<string,string> allowed=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase){
-        {"chrome","Google LLC"},{"firefox","Mozilla Corporation"},{"brave","Brave Software"},
+        {"steam","Valve"},{"EpicGamesLauncher","Epic Games"},{"Battle.net","Blizzard"},{"GalaxyClient","GOG"},{"chrome","Google LLC"},{"firefox","Mozilla Corporation"},{"brave","Brave Software"},
         {"vlc","VideoLAN"},{"Spotify","Spotify"},{"Discord","Discord Inc."},
         {"Telegram","Telegram"},{"opera","Opera Software"},{"Zoom","Zoom Video Communications"}
     };
@@ -181,7 +181,8 @@ partial class Pulso {
         detail=L(memory,"",4,398,936,50);
         closeApp=B(memory,"Solicitar cierre",4,456,210,CloseSelected);Highlight(closeApp,true);
         B(memory,"Aplicaciones de inicio",227,456,225,()=>Process.Start("ms-settings:startupapps"));
-        B(memory,"Aplicaciones instaladas",465,456,233,()=>Process.Start("ms-settings:appsfeatures"));
+        B(memory,"Aplicaciones",465,456,176,()=>Process.Start("ms-settings:appsfeatures"));
+        Highlight(B(memory,"Optimizar y restaurar",657,456,282,OpenOptimizer),true);
         L(memory,"RAM aproximada por nombre de proceso. Puede contar memoria compartida más de una vez.\nPara reducir actividad futura, revisa el inicio o los permisos de segundo plano en Opciones avanzadas.",4,501,940,69);
         L(services,"Servicios opcionales",4,8,810,50,18,true);B(services,"Actualizar",792,12,148,ReadService);
         var card=new Panel{Bounds=new Rectangle(4,76,936,240),BackColor=panel};services.Controls.Add(card);
@@ -191,7 +192,7 @@ partial class Pulso {
         serviceButton=B(card,"Sin acciones",654,25,253,ChangeService);serviceButton.BackColor=bg;
         L(services,"Qué protege Pulso",6,345,850,42,15,true);
         L(services,"Solo se permite gestionar Bonjour de Apple en su ubicación habitual. Pulso comprueba las dependencias antes de detenerlo y conserva su tipo de inicio. Windows puede requerir permisos de administrador.\n\nLos servicios de Microsoft, antivirus, actualizaciones y controladores quedan fuera de esta lista.",6,393,914,154,11);
-        Page(0);
+        SetupOptimizer();Page(0);
     }
     void TestTabs(){
         if(allowed.ContainsKey("svchost")||allowed.ContainsKey("msedge")||allowed.ContainsKey("explorer"))throw new Exception();
@@ -206,4 +207,6 @@ partial class Pulso {
         }
     }
 }
+
+
 

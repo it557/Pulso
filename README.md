@@ -47,3 +47,14 @@ Los botones de inicio y aplicaciones instaladas abren Configuración de Windows.
 Servicios permite detener o iniciar únicamente Bonjour de Apple en rutas conocidas. Mantén el servicio en ejecución si necesitas descubrir dispositivos en la red. Puede requerir permisos de administrador. No cambia el inicio automático. La prueba --test recorre las pestañas sin ejecutar cierres ni cambios de servicio y también genera memoria.png y servicios.png.
 
 
+
+## Optimizar y restaurar
+
+En Memoria, pulsa Optimizar y restaurar. Todas las opciones requieren selección y confirmación. No se cierran juegos en curso ni se modifican servicios de Windows.
+
+- Segundo plano restringe los paquetes seleccionados mediante la directiva AppPrivacy para todo el equipo. Requiere administrador y una edición compatible. Puede afectar a avisos, invitaciones y sincronización. No controla todos los procesos de escritorio. Reinicia las aplicaciones o Windows. Restaurar lista retira la lista completa de Pulso antes de elegir una nueva.
+- Pausar inicio mueve las entradas Run compatibles de la cuenta actual a HKCU\Software\Pulso\MemoryV1\Startup. Marca las pausadas y pulsa Restaurar selección para recuperarlas. El cambio afecta al próximo inicio de sesión.
+- Solo obligatorios fija AllowTelemetry en 1 para todo el equipo. No desactiva el diagnóstico obligatorio. Restaurar diagnóstico elimina la directiva creada por Pulso.
+- Pulso guarda marcadores de las directivas en HKLM\Software\Pulso\MemoryV1. Evita borrar estos datos antes de restaurar. Las directivas anteriores se protegen y los cambios externos incompatibles bloquean la restauración. Los ajustes persisten aunque retires el EXE. Restaura desde el mismo equipo y cuenta.
+
+El ahorro depende de qué aplicaciones estaban activas. La prueba --test verifica los cambios en un espacio temporal aislado del registro de usuario.
