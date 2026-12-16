@@ -1,0 +1,35 @@
+name: Publicar Pulso
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compilar y comprobar el ejecutable
+        shell: pwsh
+        run: |
+          ./Compilar.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Error de compilación' }
+          $assembly = [Reflection.AssemblyName]::GetAssemblyName((Resolve-Path Pulso.exe).Path)
+          if ($assembly.Name -ne 'Pulso') { throw 'Ejecutable inesperado' }
+          $hash = (Get-FileHash Pulso.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  Pulso.exe" | Set-Content Pulso.exe.sha256 -Encoding ascii
+      - name: Crear release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = "v1.0.$env:GITHUB_RUN_NUMBER"
+          gh release create $version Pulso.exe Pulso.exe.sha256 --target $env:GITHUB_SHA --title "Pulso $version" --notes "Windows 11 x64. Descarga Pulso.exe y ejecútalo desde una carpeta con permisos de escritura. La ventilación experimental requiere el servicio NBFC y hardware compatible. Consulta el README antes de activarla." --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Error al publicar la release' }

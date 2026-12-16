@@ -1,0 +1,15 @@
+Pulso.Datos/
+Datos-*/
+Portable/
+*.exe
+*.pdb
+*.png
+test*.xml
+*test.txt
+Bench.cs
+*.user
+.vs/
+bin/
+obj/
+*.log
+.env
